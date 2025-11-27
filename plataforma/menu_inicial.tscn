@@ -1,0 +1,110 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwm5w4e6dsvnj"]
+
+[ext_resource type="Script" uid="uid://c3kingsjf1oj2" path="res://menu_inicial.gd" id="1_u4fxu"]
+[ext_resource type="AudioStream" uid="uid://c4vs3mhi7din" path="res://assets/game-gaming-minecraft-background-music-377647.mp3" id="2_3exob"]
+
+[node name="MenuInicial" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_u4fxu")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.5113747, 0.48627317, 0.9212878, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="BtnJogar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Jogar"
+icon_alignment = 1
+expand_icon = true
+
+[node name="BtnOpcoes" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Opções"
+icon_alignment = 1
+expand_icon = true
+
+[node name="BtnSair" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Sair"
+icon_alignment = 1
+expand_icon = true
+
+[node name="PainelOpcoes" type="Panel" parent="."]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PainelOpcoes"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Volume" type="Label" parent="PainelOpcoes/VBoxContainer"]
+layout_mode = 2
+text = "Volume"
+
+[node name="SliderVolume" type="HSlider" parent="PainelOpcoes/VBoxContainer"]
+layout_mode = 2
+step = 0.02
+
+[node name="Brilho" type="Label" parent="PainelOpcoes/VBoxContainer"]
+layout_mode = 2
+text = "Brilho"
+
+[node name="SliderBrilho" type="HSlider" parent="PainelOpcoes/VBoxContainer"]
+layout_mode = 2
+
+[node name="BtnVoltar" type="Button" parent="PainelOpcoes/VBoxContainer"]
+layout_mode = 2
+text = "Voltar"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_3exob")
+autoplay = true
+parameters/looping = true

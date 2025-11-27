@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://m72e1sdyxe3w"]
+
+[ext_resource type="Script" uid="uid://b7adrhlvncsal" path="res://bandeira.gd" id="1_ftte0"]
+[ext_resource type="Texture2D" uid="uid://dh4vdfsie5aqi" path="res://assets/flag_captured.png" id="2_42sap"]
+[ext_resource type="Texture2D" uid="uid://cqoab6f67e2lo" path="res://assets/flag_uncaptured.png" id="3_drxky"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eqddt"]
+atlas = ExtResource("2_42sap")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jhn5"]
+atlas = ExtResource("2_42sap")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlfwl"]
+atlas = ExtResource("2_42sap")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oan8n"]
+atlas = ExtResource("2_42sap")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjf50"]
+atlas = ExtResource("3_drxky")
+region = Rect2(2, 0, 30, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_te3mp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eqddt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jhn5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlfwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oan8n")
+}],
+"loop": true,
+"name": &"conquistada",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjf50")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ma5v1"]
+size = Vector2(8, 30)
+
+[node name="Bandeira" type="Area2D"]
+script = ExtResource("1_ftte0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_te3mp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(7, 1)
+shape = SubResource("RectangleShape2D_ma5v1")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

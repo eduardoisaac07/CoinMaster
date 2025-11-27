@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://cdk0j0qmx02ku"]
+
+[ext_resource type="Texture2D" uid="uid://dexjbmrnl24tq" path="res://assets/tilemap_packed.png" id="1_7xn1b"]
+[ext_resource type="Script" uid="uid://cle5utcs1dc8h" path="res://moeda.gd" id="1_jvmwt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvmwt"]
+atlas = ExtResource("1_7xn1b")
+region = Rect2(198, 128, 18, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bce4n"]
+atlas = ExtResource("1_7xn1b")
+region = Rect2(216, 128, 18, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kpn3i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvmwt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bce4n")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yr5fv"]
+radius = 5.0990195
+
+[node name="Moeda" type="Node2D"]
+script = ExtResource("1_jvmwt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kpn3i")
+autoplay = "default"
+frame_progress = 0.72657007
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_yr5fv")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
